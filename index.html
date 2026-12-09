@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정다운 친구 · 어린이 성가</title>
+<meta name="claude:search" content="원불교 청소년국이 만든 어린이 성가 '정다운 친구' 세 곡의 홍보 페이지. 곡마다 음원을 듣고, 가사와 악보를 보고, 노래 이야기와 나눔 질문을 읽을 수 있으며 큰 글씨 함께 부르기 화면도 있다. 노란 바탕에 원포레스트 동물 캐릭터들이 노래하는 동요 앨범 소개 사이트 같은 모습이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 다정한 어린이 노래책 — 소리 내어 부르고 싶게
+   IDEA: 은혜의 숲 친구들이 펼쳐 든 노래 앨범, 곡마다 한 장씩 넘기는 노래책
+   PICTURE: 초록 풀밭 위에 모인 원포레스트 친구들과 떠다니는 일원상 방울
+   COLOUR/TYPE: 원포레스트 노랑 #EAC359 바탕, 흰 종이, 곡마다 캐릭터 색 / Jua + Gowun Dodum
+   LAYOUT: 히어로 → 앨범 소개 → 곡 카드 3장 → 함께 부르기 → 친구들 → 활용법 → 맺음 */
+:root{color-scheme:light dark;--y:#EAC359;--yd:#c99f35;--bg:light-dark(#fffaf0,#1d1a14);--paper:light-dark(#fff,#2a261d);--ink:light-dark(#2b2418,#f6efe0);--soft:light-dark(#6b5f48,#c9bda4);--leaf:light-dark(#3a8f45,#8fe08f);--line:light-dark(#efe3c6,#3d3628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.sec-h{text-align:center;margin-bottom:clamp(22px,3vw,36px)}.sec-h h2{font-size:clamp(32px,4.4vw,46px)}.sec-h p{color:var(--soft);margin:8px auto 0;max-width:34em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+img{max-width:100%}
+.stk{position:absolute;height:auto;filter:drop-shadow(0 4px 5px rgba(60,40,10,.22));transform:rotate(var(--r,0deg));transition:transform .25s}
+.stk:hover{transform:rotate(calc(var(--r,0deg)*-1)) scale(1.08)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--y);color:#2b2418;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);align-items:center}
+.kicker{font-size:18px;margin:0 0 12px;color:#5a4a22}
+.hero h1{font-size:clamp(58px,9vw,112px);color:#fff;text-shadow:0 5px 0 var(--yd);line-height:1}
+.hero .lead{font-size:18px;margin:18px 0 0;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;border:0;font-family:Jua;font-size:19px;text-decoration:none}
+.btn.main{background:#2b2418;color:#fff}
+.btn.sub{background:#fff;color:#2b2418;box-shadow:0 3px 0 var(--yd)}
+.btn svg{width:20px;height:20px}
+.scene{position:relative;padding-bottom:clamp(10px,3vw,40px)}
+.scene>img.main{display:block;width:100%;height:auto;animation:float 5s ease-in-out infinite}
+.scene .stk{animation:float 4s ease-in-out infinite}
+@media(max-width:760px){.scene .stk{width:19%!important}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.wave{display:block;width:100%;height:clamp(36px,6vw,80px);margin-top:-1px}
+.wave path{fill:var(--bg)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}.hero .lead{margin-inline:auto}.cta{justify-content:center}.scene{max-width:520px;margin:0 auto}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker jua">원불교 청소년국 어린이 성가</p>
+      <h1>정다운<br>친구</h1>
+      <p class="lead">마음을 바라보고, 나를 이기고, 날마다 은혜를 발견하는 노래. 은혜의 숲 친구들과 함께 부르는 새 어린이 성가 세 곡을 만나 보세요.</p>
+      <div class="cta">
+        <button class="btn main" id="playAll"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>전곡 듣기</button>
+        <a class="btn sub" href="#songs">곡 둘러보기</a>
+        <button class="btn sub" data-sing="0">함께 부르기 화면</button>
+      </div>
+    </div>
+    <div class="scene"><img class="main" src="img/scene-meadow.png" alt="풀밭 위에서 노래하는 티티, 푸미, 모아와 우리, 또리"><img class="stk" src="img/st-titi-tomato.png" alt="" style="left:-4%;top:-2%;width:17%;--r:-10deg;animation-delay:-1s"><img class="stk" src="img/st-t-good.png" alt="" style="left:30%;top:-6%;width:22%;--r:-4deg;animation-delay:-2.2s"><img class="stk" src="img/st-moa-hat.png" alt="" style="right:-3%;top:4%;width:17%;--r:9deg;animation-delay:-.4s"><img class="stk" src="img/st-pumi-apron.png" alt="" style="left:-2%;bottom:6%;width:14%;--r:-6deg;animation-delay:-3s"><img class="stk" src="img/st-ddori-fork.png" alt="" style="right:2%;bottom:4%;width:16%;--r:7deg;animation-delay:-1.6s"><img class="stk" src="img/st-woori-star.png" alt="" style="left:44%;bottom:-2%;width:12%;--r:12deg;animation-delay:-2.6s"></div>
+  </div>
+</header>
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="background:var(--y)"><path d="M0 40 C240 90 480 0 720 34 S1200 80 1440 30 V80 H0Z"/></svg>
+
+<style>
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.intro h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+.intro p{margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.facts div{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.facts b{display:block;font-family:Jua;font-weight:400;font-size:24px;line-height:1.2}
+.facts span{color:var(--soft);font-size:15px}
+.msgs{display:grid;gap:14px}
+.msg{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border-radius:22px;padding:14px 18px 14px 14px;text-decoration:none;color:inherit;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.msg:hover{transform:translateX(4px);border-color:var(--line)}
+.msg .ic{aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.msg .ic img{width:100%;height:auto;filter:drop-shadow(0 3px 4px rgba(60,40,10,.18))}
+.msg h3{font-size:23px}.msg p{margin:2px 0 0;color:var(--soft);font-size:15.5px;line-height:1.5}
+@media(max-width:760px){.intro .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band intro" style="padding-top:clamp(16px,3vw,36px)">
+  <div class="wrap">
+    <div>
+      <h2>아이들의 마음에 심는 세 가지 노래</h2>
+      <p>‘정다운 친구’는 원불교 청소년국이 어린이 법회와 교화 현장을 위해 새로 만든 어린이 성가입니다. 마음공부의 첫걸음을 아이들의 말과 리듬으로 담았어요.</p>
+      <p>스윙 리듬의 신나는 노래부터 씩씩한 행진 같은 노래, 따뜻한 감사의 노래까지. 은혜의 숲 친구들인 원포레스트 캐릭터와 함께 듣고 부르며 배워 보세요.</p>
+      <div class="facts">
+        <div><b>3곡</b><span>새 어린이 성가</span></div>
+        <div><b>약 7분</b><span>전곡 재생 시간</span></div>
+        <div><b>남수정</b><span>작사</span></div>
+        <div><b>이진희</b><span>작곡 · 편곡</span></div>
+      </div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+  </div>
+</section>
+
+<style>
+.songs{display:grid;gap:clamp(26px,3.5vw,44px)}
+.song{background:var(--paper);border-radius:32px;border:2px solid var(--line);overflow:hidden;scroll-margin-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:center;padding:28px 30px 8px;position:relative}
+.top .art{position:relative;aspect-ratio:1;border-radius:46% 54% 50% 50%/52% 46% 54% 48%}
+.no{display:inline-block;font-family:Jua;font-size:16px;padding:4px 14px;border-radius:99px;color:#2b2418}
+.song h2{font-size:clamp(34px,5vw,54px);margin:10px 0 8px}
+.meta{color:var(--soft);font-size:15px}.meta span{white-space:nowrap}
+.blurb{margin:12px 0 0;max-width:36em}
+.player{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;margin:18px 30px 0;padding:14px 18px;background:var(--bg);border-radius:22px}
+.play{width:62px;height:62px;border-radius:50%;border:0;background:var(--y);color:#2b2418;display:grid;place-items:center;box-shadow:0 4px 0 var(--yd)}
+.play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--yd)}
+.play svg{width:24px;height:24px}
+.bar{position:relative;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.bar i{position:absolute;left:0;right:0;height:10px;border-radius:9px;background:var(--line)}
+.bar b{position:absolute;left:0;height:10px;border-radius:9px;width:0}
+.bar s{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid;left:0;transform:translateX(-50%)}
+.time{font-variant-numeric:tabular-nums;font-size:15px;color:var(--soft);white-space:nowrap}
+.eq{display:none;gap:3px;align-items:flex-end;height:18px;margin-left:8px;vertical-align:middle}
+.eq i{width:4px;background:currentColor;border-radius:2px;animation:eq 0.9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+.song.on .eq{display:inline-flex}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:22px 30px 0}
+.tabs button{border:2px solid var(--line);background:transparent;border-radius:99px;padding:8px 20px;min-height:44px;font-family:Jua;font-size:18px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs .sing{margin-left:auto;background:var(--y);color:#2b2418;border-color:var(--y)}
+.panel{padding:20px 30px 32px}
+.lyr{columns:2 15em;column-gap:44px;font-size:18.5px;line-height:1.95}
+.lyr p{margin:0 0 16px;break-inside:avoid}
+.lyr .ref{padding-left:14px;border-left:4px solid}
+.lyr small{display:block;font-size:13px;color:var(--soft);line-height:1.4}
+.score{display:block;width:100%;max-width:640px;margin:0 auto;border:0;padding:0;background:#fff;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,.09);cursor:zoom-in}
+.score img{display:block;width:100%;height:auto;border-radius:14px}
+.hint{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
+.story{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.story h3{font-size:23px;margin-bottom:8px}
+.story p{margin:0 0 10px}
+.qs{background:var(--bg);border-radius:20px;padding:18px 20px}
+.qs ol{margin:0;padding-left:1.3em}.qs li{margin:6px 0}
+.qs small{display:block;color:var(--soft);font-size:13px;margin-top:10px}
+@media(max-width:700px){
+  .top{grid-template-columns:minmax(0,1fr);text-align:center;padding:24px 18px 4px}
+  .top .art{width:min(320px,88%);margin:0 auto 6px;grid-row:1}
+  .player{margin:16px 14px 0;grid-template-columns:56px minmax(0,1fr);padding:12px 14px}
+  .play{width:56px;height:56px}
+  .time{grid-column:2;margin-top:-10px}
+  .tabs,.panel{padding-inline:18px}.tabs{justify-content:center}.tabs .sing{margin-left:0}
+  .story{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<main class="band" id="songs" style="padding-top:clamp(10px,2vw,24px)">
+  <div class="sec-h"><h2>세 곡의 노래</h2><p>재생 버튼을 눌러 들어 보고, 가사·악보·노래 이야기를 펼쳐 보세요.</p></div>
+  <div class="wrap songs" id="songList"></div>
+</main>
+
+<style>
+.strip{overflow:hidden;padding:clamp(14px,2vw,26px) 0;background:var(--y)}
+.strip .rail{display:flex;gap:clamp(14px,2vw,26px);width:max-content;animation:rail 60s linear infinite}
+.strip:hover .rail{animation-play-state:paused}
+.strip img{height:clamp(80px,10vw,120px);width:auto;flex:none;filter:drop-shadow(0 4px 5px rgba(60,40,10,.22))}
+.strip img:nth-child(odd){transform:rotate(-5deg)}.strip img:nth-child(even){transform:rotate(5deg)}
+@keyframes rail{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-hidden="true"><div class="rail" id="rail"></div></div>
+
+<style>
+.singband{background:#2b2418;color:#fff8e6;overflow-x:clip}
+.singband .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.singband h2{font-size:clamp(32px,4.4vw,46px);color:var(--y);margin-bottom:12px}
+.singband p{margin:0 0 12px;color:#e9dcc0}
+.singband ul{margin:0 0 20px;padding-left:1.2em;color:#e9dcc0}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.picks button{min-height:48px;border-radius:99px;border:2px solid var(--y);background:transparent;color:#fff8e6;padding:0 20px;font-family:Jua;font-size:18px}
+.picks button:hover{background:var(--y);color:#2b2418}
+.screen{background:#fff8e6;color:#2b2418;border-radius:24px;padding:28px;position:relative;box-shadow:0 18px 0 -6px #4a3e28;text-align:center}
+.screen .t{font-family:Jua;color:var(--yd);font-size:17px}
+.screen .l{font-family:Jua;font-size:clamp(24px,3.2vw,34px);line-height:1.5;margin:10px 0 6px}
+.screen img{position:absolute;width:130px;right:-26px;bottom:-34px;transform:rotate(8deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+@media(max-width:760px){.singband .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band singband" id="sing">
+  <div class="wrap">
+    <div>
+      <h2>함께 부르기 화면</h2>
+      <p>법회나 행사에서 화면에 띄워 놓고 다 같이 부를 수 있도록 가사를 아주 큰 글씨로 보여 줘요.</p>
+      <ul><li>노래를 틀어 놓고 → / ← 키나 버튼으로 한 절씩 넘겨요</li><li>스페이스 키로 노래를 재생하거나 멈출 수 있어요</li><li>‘전체 화면’ 버튼으로 프로젝터에 크게 띄워요</li></ul>
+      <div class="picks" id="picks"></div>
+    </div>
+    <div class="screen" aria-hidden="true">
+      <div class="t">은혜 속에 살아요</div>
+      <div class="l">햇살 주는 천지님<br>사랑 주는 부모님<br>손잡아 주는 동포님<br>지켜 주는 법률님</div>
+      <img src="img/st-d-moa-titi-flower.png" alt="">
+    </div>
+  </div>
+</section>
+
+<style>
+.friends{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fr{background:var(--paper);border-radius:26px;padding:20px 18px 22px;text-align:center;border:2px solid var(--line);display:flex;flex-direction:column}
+.fr .ph{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;width:min(180px,88%)}
+.fr .ph img{width:96%;height:auto;transition:transform .3s;filter:drop-shadow(0 3px 4px rgba(60,40,10,.18))}
+.fr:hover .ph img{transform:rotate(-6deg) scale(1.06)}
+.fr h3{font-size:27px}
+.fr .tag{display:inline-block;margin:6px auto 10px;padding:3px 12px;border-radius:99px;font-size:14px;font-family:Jua;color:#2b2418}
+.fr p{margin:0;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.fr q{display:block;margin-top:auto;padding-top:12px;font-size:15px;color:var(--ink)}
+@media(max-width:960px){.friends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.friends{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="friends">
+  <div class="sec-h"><h2>은혜의 숲 친구들</h2><p>세상의 모든 은혜가 모이는 곳, 은혜의 숲에는 사은에서 태어난 친구들이 살아요. 노래 속 은혜를 친구들이 함께 전해 줘요.</p></div>
+  <div class="wrap friends" id="friendList"></div>
+</section>
+
+<style>
+.use{background:light-dark(#f4f9ee,#1f241b)}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.u{background:var(--paper);border-radius:24px;padding:22px 20px;position:relative;overflow:hidden}
+.u img{width:110px;height:auto;margin:-4px 0 8px;filter:drop-shadow(0 3px 4px rgba(60,40,10,.18))}
+.u h3{font-size:23px;margin-bottom:8px}
+.u p{margin:0;font-size:15.5px;color:var(--soft);line-height:1.6}
+@media(max-width:960px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.uses{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band use">
+  <div class="sec-h"><h2>이렇게 함께해요</h2><p>교당과 가정에서 노래를 나누는 몇 가지 방법을 제안해요.</p></div>
+  <div class="wrap uses">
+    <div class="u"><img src="img/st-ddori-study.png" alt=""><h3>어린이 법회</h3><p>입정 뒤 여는 노래로, 또는 설교 주제에 맞는 곡을 골라 함께 부르고 ‘노래 이야기’의 질문으로 나눔을 이어 가요.</p></div>
+    <div class="u"><img src="img/st-t-thanks.png" alt=""><h3>감사 나눔 시간</h3><p>‘은혜 속에 살아요’를 부른 뒤 오늘 고마웠던 일을 한 가지씩 말해 보며 사은을 일상에서 찾아봐요.</p></div>
+    <div class="u"><img src="img/st-d-moa-titi-flower.png" alt=""><h3>교당 행사·발표회</h3><p>함께 부르기 화면을 띄워 온 교도가 같이 부르거나, 어린이들이 간단한 율동을 만들어 발표해요.</p></div>
+    <div class="u"><img src="img/st-pumi-bread.png" alt=""><h3>가정에서</h3><p>등굣길, 잠들기 전에 들으며 ‘마음의 힘을 키웠던 순간’을 부모님과 이야기해 보세요.</p></div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--y);color:#2b2418;text-align:center;padding-bottom:110px}
+.foot img{width:min(420px,80%);height:auto;display:block;margin:0 auto 18px}
+.foot h2{font-size:clamp(32px,4.4vw,48px);color:#fff;text-shadow:0 4px 0 var(--yd);margin-bottom:10px}
+.foot p{margin:0 auto;max-width:34em}
+.foot small{display:block;margin-top:24px;font-size:14px;color:#5a4a22}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <img src="img/st-group-heart.png" alt="하트 안에 모인 원포레스트 친구들">
+    <h2>함께 불러요, 정다운 친구</h2>
+    <p>노래 한 곡이 아이들 마음에 작은 은혜의 씨앗이 되기를. 어린이 법회와 교당, 가정 어디서나 함께 불러 주세요.</p>
+    <small>원불교 청소년국 · 남수정 작사 · 이진희 작곡·편곡 · 원포레스트(WON FOREST) 캐릭터</small>
+  </div>
+</footer>
+
+<style>
+.mini{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);width:min(560px,calc(100% - 24px));background:#2b2418;color:#fff8e6;border-radius:99px;padding:8px 10px 8px 8px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:8;transition:transform .35s,visibility .35s;visibility:hidden}
+.mini.show{transform:translate(-50%,0);visibility:visible}
+.mini img{width:48px;height:48px;border-radius:50%;object-fit:contain;background:var(--y);padding:2px}
+.mini .tt{font-family:Jua;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .pg{height:4px;border-radius:2px;background:#4a3e28;margin-top:4px;overflow:hidden}.mini .pg i{display:block;height:100%;width:0;background:var(--y)}
+.mini .ctl{display:flex;gap:4px}
+.mini button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff8e6;display:grid;place-items:center}
+.mini button.pp{background:var(--y);color:#2b2418}
+.mini svg{width:20px;height:20px}
+</style>
+<div class="mini" id="mini" aria-label="지금 재생 중">
+  <img id="miniImg" src="img/titi.png" alt="">
+  <div><div class="tt" id="miniT">-</div><div class="pg"><i id="miniP"></i></div></div>
+  <div class="ctl">
+    <button id="miniPrev" aria-label="이전 곡"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.5v13a1 1 0 0 1-1.5.86L9 12.86a1 1 0 0 1 0-1.72l9.5-6.5A1 1 0 0 1 20 5.5z"/></svg></button>
+    <button id="miniPP" class="pp" aria-label="재생/일시정지"></button>
+    <button id="miniNext" aria-label="다음 곡"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.5v13a1 1 0 0 0 1.5.86l9.5-6.5a1 1 0 0 0 0-1.72l-9.5-6.5A1 1 0 0 0 4 5.5z"/></svg></button>
+  </div>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;background:rgba(20,16,8,.88);display:none;z-index:9;overflow:auto;padding:60px 12px 24px}
+.lb.on{display:block}
+.lb img{display:block;margin:0 auto;background:#fff;border-radius:10px;width:min(100%,900px);height:auto}
+.lb.big img{width:min(180%,1600px);max-width:none}
+.topbar{position:fixed;top:10px;right:12px;display:flex;gap:8px;z-index:2}
+.topbar button{min-width:44px;min-height:44px;border:0;border-radius:99px;background:#fff;color:#2b2418;font-family:Jua;font-size:17px;padding:0 16px}
+.sg{position:fixed;inset:0;background:#fff8e6;color:#2b2418;display:none;z-index:10;flex-direction:column}
+.sg.on{display:flex}
+.sg .hd{display:flex;align-items:center;gap:12px;padding:14px 16px;padding-right:170px;min-height:68px}
+.sg .hd img{width:96px;height:auto}
+.sg .hd b{font-family:Jua;font-weight:400;font-size:clamp(20px,2.6vw,28px)}
+.sg .body{flex:1;display:grid;place-items:center;padding:10px 20px;text-align:center;overflow:auto}
+.sg .ln{font-family:Jua;font-size:clamp(30px,6.4vw,76px);line-height:1.45}
+.sg .ln.ref{color:#a8781a}
+.sg .ft{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px 20px}
+.sg .ft button{min-height:56px;min-width:56px;border:0;border-radius:99px;background:#2b2418;color:#fff8e6;font-family:Jua;font-size:19px;padding:0 22px}
+.sg .mid{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sg .mid button{background:var(--y);color:#2b2418}
+@media(max-width:600px){.sg .hd{padding:64px 16px 0}.sg .hd img{width:72px}}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e2d3ad}.dots i.on{background:#2b2418}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="악보 크게 보기">
+  <div class="topbar"><button id="lbZoom">확대</button><button id="lbClose">닫기 ✕</button></div>
+  <img id="lbImg" alt="">
+</div>
+<div class="sg" id="sg" role="dialog" aria-modal="true" aria-label="함께 부르기">
+  <div class="topbar"><button id="sgFull">전체 화면</button><button id="sgClose">닫기 ✕</button></div>
+  <div class="hd"><img id="sgImg" src="img/titi.png" alt=""><b id="sgT"></b></div>
+  <div class="body" style="position:relative"><div class="ln" id="sgL"></div><img class="stk" id="sgSt1" alt="" style="left:2%;bottom:2%;width:clamp(90px,14vw,190px);--r:-8deg"><img class="stk" id="sgSt2" alt="" style="right:2%;bottom:2%;width:clamp(110px,18vw,250px);--r:6deg"></div>
+  <div class="ft">
+    <button id="sgPrev" aria-label="이전 절">◀ 이전</button>
+    <div class="mid"><button id="sgPlay">노래 재생</button><div class="dots" id="sgDots"></div></div>
+    <button id="sgNext" aria-label="다음 절">다음 ▶</button>
+  </div>
+</div>
+
+<script>
+{
+const S=[
+ {t:'내 마음의 여의보주',thumb:'st-d-ddori-pumi-face',st:[['d-ddori-pumi-tea',14,22,66,-3],['t-meditate',-4,0,40,-8],['ddori-study',62,2,34,8],['woori-heart',0,70,28,-10],['moa-clover2',70,60,30,9],['titi-glasses',34,74,30,4]],c:'#B59FD1',bg:'#ece3f6',tempo:'Swing · ♩=130',dur:'1:53',key:'마음 바라보기',
+  short:'욕심을 내려놓고 내 마음을 바라보면, 맑고 밝은 마음속 보물을 만나요.',
+  blurb:'여의보주는 멀리 있지 않아요. 하고 싶은 마음에도, 하기 싫은 마음에도 끌려가지 않는 자유로운 내 마음이 바로 보물이라는 걸 경쾌한 스윙 리듬으로 노래해요.',
+  story:['여의보주는 무엇이든 뜻대로 이루어 준다는 보배 구슬이에요. 이 노래는 그 보물을 먼 곳에서 찾지 않고, 내 안에서 찾자고 이야기해요.','하고 싶은 마음, 하기 싫은 마음이 생기는 건 자연스러운 일이에요. 그 마음에 끌려가지 않고 잠시 멈춰 바라볼 때, 우리 마음은 자유로워지고 맑고 밝은 본래 마음이 드러나요.'],
+  qs:['하고 싶은데 참았던 일, 하기 싫은데 해냈던 일이 있나요?','내 마음이 ‘자유롭다’고 느낀 때는 언제였나요?','내 마음속 보물은 어떤 모습일까요? 그림으로 그려 볼까요?'],
+  lyr:[['하고 싶은 마음에도','하기 싫은 마음에도','끌려가지 않는다면','내 마음은 자유로워요'],['욕심 하나 내려놓고','내 마음을 바라보면','맑고 밝은 마음속에','소중한 보물이 있죠'],['r','여의보주 어디 있나요','멀리멀리 있지 않아요','자유로운 나의 마음','그것이 여의보주','내 마음의 여의보주']]},
+ {t:'더 큰 힘',thumb:'st-d-titi-moa-face',st:[['d-ddori-titi-grow',8,24,60,-2],['moa-exercise',62,8,36,9],['t-aja',-6,0,42,-9],['pumi-huff',64,58,34,6],['t-grow',4,76,46,-4],['woori-star',50,78,22,12]],c:'#5fbf6c',bg:'#dff5e2',tempo:'♩=120',dur:'2:27',key:'나를 이기기',
+  short:'화가 나면 잠깐 멈추고, 하기 싫어도 해 보며 마음의 힘을 키워요.',
+  blurb:'다른 사람을 이기는 힘보다 내 마음을 이기는 힘이 더 크대요. 화가 나면 잠깐 멈추고, 하기 싫어도 해 보며 하루하루 마음의 힘을 키워 가는 씩씩한 노래예요.',
+  story:['힘이 세다는 건 다른 사람을 이기는 것일까요? 이 노래는 진짜 큰 힘은 ‘나를 이기는 힘’이라고 말해요.','화가 날 때 잠깐 멈추는 것, 하기 싫은 일도 한 번 해 보는 것. 그렇게 순간순간 나를 이길 때마다 마음의 근육이 조금씩 자라나요. 후렴의 “더 큰 힘!”을 힘차게 외치며 불러 보세요.'],
+  qs:['화가 났을 때 잠깐 멈춰 본 적이 있나요? 그때 어떤 일이 있었나요?','오늘 나를 이긴 순간을 하나 찾아볼까요?','마음의 힘을 키우려면 어떤 연습을 하면 좋을까요?'],
+  lyr:[['다른 사람 이기는 힘','크고 센 힘이라지만','내 마음을 이기는 힘','더 크고 큰 힘이지요'],['화가 나면 잠깐 멈추고','하기 싫어도 해 봐요','순간순간 나를 이기면','마음의 힘이 자라나요'],['r','더 큰 힘 더 큰 힘','나를 이기는 마음의 힘','하루하루 나를 이기며','마음의 힘을 키워 가요'],['r','더 큰 힘 더 큰 힘','나를 이기는 마음의 힘','해 봐요, 언제 어디서나','마음의 힘을 키워 가요']]},
+ {t:'은혜 속에 살아요',thumb:'st-d-titi-pumi-face',st:[['d-titi-pumi-heart',6,18,58,-4],['t-thanks',52,-2,46,7],['d-moa-ddori',52,50,48,5],['t-eunhye',-4,68,38,-9],['woori-star',36,78,22,10]],c:'#f19a8f',bg:'#fde2dc',tempo:'♩=100',dur:'2:35',key:'은혜 발견하기',
+  short:'천지·부모·동포·법률, 날마다 만나는 네 가지 은혜에 고마움을 전해요.',
+  blurb:'햇살 주는 천지님, 사랑 주는 부모님, 손잡아 주는 동포님, 지켜 주는 법률님. 날마다 만나는 네 가지 은혜에 고마움을 전하는 따뜻한 감사의 노래예요.',
+  story:['우리는 혼자 살 수 없어요. 햇살과 바람을 주는 천지, 사랑으로 길러 주신 부모, 함께 살아가는 이웃과 생명들, 우리를 지켜 주는 질서와 약속. 이 네 가지가 바로 사은이에요.','은혜의 숲 친구들도 사은에서 태어났어요. 천지은의 티티, 부모은의 푸미, 동포은의 모아와 우리, 법률은의 또리. 노래하며 친구들을 하나씩 떠올려 보세요.'],
+  qs:['오늘 아침 눈을 떴을 때 고마운 것 한 가지는 무엇인가요?','천지·부모·동포·법률 은혜 중 오늘 가장 가까이 느낀 은혜는?','내가 모은 작은 사랑으로 누구에게 고마움을 전하고 싶나요?'],
+  lyr:[['햇살 주는 천지님','사랑 주는 부모님','손잡아 주는 동포님','지켜 주는 법률님'],['아침 햇살 눈을 뜨면','고마움도 피어나요','나를 품어 주는 세상','은혜 속에 자라나요'],['r','고마워요 고마워요','날마다 만나는 은혜','나도 작은 사랑 모아','고마움을 전할래요']]}
+];
+const F=[
+ {n:'티티',e:'TITI',img:'st-titi-clover',bg:'#d8f5dc',c:'#A4EDB0',tag:'천지은',p:'천지의 은혜를 틔우는 든든한 숲의 대장. 커다란 귀로 바람과 숲의 작은 목소리에 귀 기울이고, 구름을 타고 세상 곳곳에 은혜를 전해요.',q:'우리가 살아가는 모든 순간에는 천지의 은혜가 함께하고 있어.'},
+ {n:'푸미',e:'PUMI',img:'st-pumi-clover',bg:'#fde2dc',c:'#FAC5C0',tag:'부모은',p:'언제나 안아 주는 포근한 마음. 배의 주머니에 친구들을 위한 간식과 손수건을 담고 다니며, 힘든 친구 곁을 조용히 지켜 줘요.',q:'언제든 와. 내 품은 항상 열려 있으니까.'},
+ {n:'모아 & 우리',e:'MOA & WOORI',img:'st-moa-hat',bg:'#fff1c4',c:'#FFDA7D',tag:'동포은',p:'마음을 모아 우리가 되고, 함께의 행복을 전하는 친구들. 혼자 있는 친구에게 먼저 인사하고, 다툰 친구들 사이를 이어 줘요.',q:'혼자보다 함께라서 든든해, 우리가 있어 더 행복해!'},
+ {n:'또리',e:'DDORI',img:'st-ddori-clover',bg:'#e2eafa',c:'#B1C9EF',tag:'법률은',p:'바른 길을 비춰 주는 숲의 지혜 박사. 일원상 안경으로 세상을 바르게 보고, 친구가 스스로 답을 찾도록 함께 질문하며 길을 밝혀요.',q:'세상에는 이유 없는 법은 없어! 함께 살기 위한 길을 찾아보자.'}
+];
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>';
+const $=id=>document.getElementById(id);
+
+$('msgs').innerHTML=S.map((s,i)=>`<a class="msg" href="#song-${i+1}"><div class="ic" style="background:${s.bg}"><img src="img/${s.thumb}.png" alt=""></div><div><h3>${s.key}</h3><p><b>${i+1}. ${s.t}</b> — ${s.short}</p></div></a>`).join('');
+
+const stanza=v=>v[0]==='r'?v.slice(1):v;
+$('songList').innerHTML=S.map((s,i)=>`
+<article class="song" id="song-${i+1}">
+  <div class="top">
+    <div><span class="no" style="background:${s.bg}">${i+1}번째 노래 · ${s.key}</span><span class="eq" style="color:${s.c}" aria-hidden="true"><i></i><i></i><i></i></span>
+      <h2>${s.t}</h2>
+      <div class="meta"><span>남수정 작사</span> · <span>이진희 작곡·편곡</span> · <span>${s.tempo}</span> · <span>${s.dur}</span></div>
+      <p class="blurb">${s.blurb}</p></div>
+    <div class="art" style="background:${s.bg}">${s.st.map(([n,x,y,w,r])=>`<img class="stk" src="img/st-${n}.png" alt="" style="left:${x}%;top:${y}%;width:${w}%;--r:${r}deg">`).join('')}</div>
+  </div>
+  <div class="player">
+    <button class="play" aria-label="${s.t} 재생">${PLAY}</button>
+    <div class="bar" role="slider" tabindex="0" aria-label="${s.t} 재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b style="background:${s.c}"></b><s style="border-color:${s.c}"></s></div>
+    <div class="time"><span class="cur">0:00</span> / <span class="tot">${s.dur}</span></div>
+    <audio preload="metadata" src="audio/song${i+1}.mp3"></audio>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="l">가사</button><button role="tab" aria-selected="false" data-p="s">악보</button><button role="tab" aria-selected="false" data-p="o">노래 이야기</button>
+    <button class="sing" data-sing="${i}">큰 글씨로 함께 부르기</button>
+  </div>
+  <div class="panel" data-p="l"><div class="lyr">${s.lyr.map(v=>v[0]==='r'?`<p class="ref" style="border-color:${s.c}"><small>후렴</small>${stanza(v).join('<br>')}</p>`:`<p>${v.join('<br>')}</p>`).join('')}</div></div>
+  <div class="panel" data-p="s" hidden>
+    <button class="score" data-src="score/score${i+1}.png" aria-label="${s.t} 악보 크게 보기"><img src="score/score${i+1}.png" alt="${s.t} 악보" loading="lazy"></button>
+    <p class="hint">악보를 누르면 크게 볼 수 있어요</p>
+  </div>
+  <div class="panel" data-p="o" hidden><div class="story">
+    <div><h3>이 노래의 마음</h3>${s.story.map(x=>`<p>${x}</p>`).join('')}</div>
+    <div class="qs"><h3>함께 이야기 나눠요</h3><ol>${s.qs.map(x=>`<li>${x}</li>`).join('')}</ol><small>법회나 가정에서 노래를 부른 뒤 나눠 보세요.</small></div>
+  </div></div>
+</article>`).join('');
+
+const R=['titi-tomato','t-good','pumi-clover2','moa-cherry','ddori-chef','woori-heart','d-pumi-moa','titi-blow','t-rest','ddori-clover2','moa-clover','pumi-bread','d-titi-ddori-face','woori-star','t-charge','titi-clover','d-moa-ddori-face','pumi-clover','ddori-fork','d-pumi-moa-face','moa-exercise','d-titi-pumi-face'];
+$('rail').innerHTML=[...R,...R].map(n=>`<img src="img/st-${n}.png" alt="">`).join('');
+$('picks').innerHTML=S.map((s,i)=>`<button data-sing="${i}">${i+1}. ${s.t}</button>`).join('');
+$('friendList').innerHTML=F.map(f=>`<article class="fr"><div class="ph" style="background:${f.bg}"><img src="img/${f.img}.png" alt="${f.n}"></div><h3>${f.n}</h3><span class="tag" style="background:${f.c}">${f.tag} · ${f.e}</span><p>${f.p}</p><q>${f.q}</q></article>`).join('');
+
+/* ---- audio ---- */
+const cards=[...document.querySelectorAll('.song')];
+const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
+const P=cards.map(c=>({c,a:c.querySelector('audio'),btn:c.querySelector('.play'),bar:c.querySelector('.bar'),fill:c.querySelector('.bar b'),knob:c.querySelector('.bar s'),cur:c.querySelector('.cur'),tot:c.querySelector('.tot')}));
+let curI=0;
+const mini=$('mini');
+function paint(p,i){const d=p.a.duration||0,pc=d?p.a.currentTime/d*100:0;p.fill.style.width=pc+'%';p.knob.style.left=pc+'%';p.cur.textContent=fmt(p.a.currentTime);p.bar.setAttribute('aria-valuenow',Math.round(pc));if(i===curI)$('miniP').style.width=pc+'%'}
+function syncMini(){const p=P[curI],on=!p.a.paused;$('miniPP').innerHTML=on?PAUSE:PLAY;$('miniT').textContent=(curI+1)+'. '+S[curI].t;$('miniImg').src='img/'+S[curI].thumb+'.png';$('sgPlay').textContent=on?'노래 멈춤':'노래 재생'}
+function playI(i){if(i<0||i>=P.length)return;curI=i;P[i].a.play().catch(()=>{})}
+function toggle(i){const a=P[i].a;if(a.paused)playI(i);else a.pause()}
+P.forEach((p,i)=>{
+  p.a.addEventListener('loadedmetadata',()=>{p.tot.textContent=fmt(p.a.duration)});
+  p.a.addEventListener('timeupdate',()=>paint(p,i));
+  p.a.addEventListener('play',()=>{curI=i;p.btn.innerHTML=PAUSE;p.btn.setAttribute('aria-label',S[i].t+' 일시정지');p.c.classList.add('on');P.forEach(o=>{if(o!==p&&!o.a.paused)o.a.pause()});mini.classList.add('show');syncMini()});
+  p.a.addEventListener('pause',()=>{p.btn.innerHTML=PLAY;p.btn.setAttribute('aria-label',S[i].t+' 재생');p.c.classList.remove('on');syncMini()});
+  p.a.addEventListener('ended',()=>{p.a.currentTime=0;paint(p,i);if(i+1<P.length){if(!sgOn)P[i+1].c.scrollIntoView({behavior:'smooth',block:'start'});else openSing(i+1,true);playI(i+1)}});
+  p.btn.addEventListener('click',()=>toggle(i));
+  const seek=e=>{const r=p.bar.getBoundingClientRect();if(p.a.duration){p.a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*p.a.duration;paint(p,i)}};
+  p.bar.addEventListener('pointerdown',e=>{p.bar.setPointerCapture(e.pointerId);seek(e)});
+  p.bar.addEventListener('pointermove',e=>{if(p.bar.hasPointerCapture(e.pointerId))seek(e)});
+  p.bar.addEventListener('keydown',e=>{const k={ArrowRight:5,ArrowLeft:-5}[e.key];if(k&&p.a.duration){e.preventDefault();p.a.currentTime=Math.max(0,Math.min(p.a.duration,p.a.currentTime+k));paint(p,i)}});
+  p.c.querySelectorAll('[role=tab]').forEach(t=>t.addEventListener('click',()=>{
+    p.c.querySelectorAll('[role=tab]').forEach(o=>o.setAttribute('aria-selected',o===t));
+    p.c.querySelectorAll('.panel').forEach(o=>o.hidden=o.dataset.p!==t.dataset.p);
+  }));
+});
+$('playAll').addEventListener('click',()=>{P.forEach(p=>{p.a.pause();p.a.currentTime=0});playI(0)});
+$('miniPP').addEventListener('click',()=>toggle(curI));
+$('miniPrev').addEventListener('click',()=>{const a=P[curI].a;if(a.currentTime>3||curI===0){a.currentTime=0;if(a.paused)playI(curI)}else{a.pause();playI(curI-1)}});
+$('miniNext').addEventListener('click',()=>{if(curI+1<P.length){P[curI].a.pause();P[curI+1].a.currentTime=0;playI(curI+1)}});
+
+/* ---- sing-along ---- */
+const sg=$('sg');let sgOn=false,sgI=0,sgV=0,lastFocus=null;
+function drawSing(){const s=S[sgI],v=s.lyr[sgV];$('sgT').textContent=(sgI+1)+'. '+s.t;$('sgImg').src='img/'+s.thumb+'.png';$('sgSt1').src='img/st-'+s.st[1][0]+'.png';$('sgSt2').src='img/st-'+s.st[0][0]+'.png';const L=$('sgL');L.innerHTML=stanza(v).join('<br>');L.classList.toggle('ref',v[0]==='r');$('sgDots').innerHTML=s.lyr.map((_,k)=>`<i class="${k===sgV?'on':''}"></i>`).join('');$('sgPrev').disabled=sgV===0&&sgI===0;}
+function openSing(i,keep){sgI=i;sgV=0;if(!keep)lastFocus=document.activeElement;sg.classList.add('on');sgOn=true;drawSing();syncMini();if(!keep)$('sgNext').focus()}
+function closeSing(){sg.classList.remove('on');sgOn=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
+function step(d){const n=S[sgI].lyr.length;sgV+=d;if(sgV>=n){if(sgI+1<S.length){sgI++;sgV=0}else sgV=n-1}if(sgV<0){if(sgI>0){sgI--;sgV=S[sgI].lyr.length-1}else sgV=0}drawSing()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sing]');if(b)openSing(+b.dataset.sing)});
+$('sgNext').addEventListener('click',()=>step(1));$('sgPrev').addEventListener('click',()=>step(-1));
+$('sgClose').addEventListener('click',closeSing);
+$('sgPlay').addEventListener('click',()=>{if(curI!==sgI){P[curI].a.pause();P[sgI].a.currentTime=0}toggle(sgI)});
+$('sgFull').addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else sg.requestFullscreen().catch(()=>{})}catch(err){}});
+
+/* ---- score lightbox ---- */
+const lb=$('lb'),zoom=$('lbZoom');let lbFrom=null;
+document.getElementById('songList').addEventListener('click',e=>{const b=e.target.closest('.score');if(!b)return;lbFrom=b;$('lbImg').src=b.dataset.src;$('lbImg').alt=b.getAttribute('aria-label');lb.classList.add('on');lb.classList.remove('big');zoom.textContent='확대';$('lbClose').focus()});
+const closeLb=()=>{lb.classList.remove('on');if(lbFrom)lbFrom.focus()};
+$('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+zoom.addEventListener('click',()=>{zoom.textContent=lb.classList.toggle('big')?'맞춤':'확대'});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(lb.classList.contains('on'))closeLb();else if(sgOn&&!document.fullscreenElement)closeSing()}
+  if(!sgOn)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();step(1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();step(-1)}
+  else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('sgPlay').click()}
+});
+syncMini();
+}
+</script>
+</body>
+</html>
